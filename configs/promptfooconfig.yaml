@@ -1,4 +1,4 @@
-description: "CI/CD QA Tests - Level 5
+description: "CI/CD QA Tests - Level 5"
 
 prompts:
   - "Write 3 test cases for: {{feature}}"
