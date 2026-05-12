@@ -1,0 +1,28 @@
+description: "CI/CD QA Tests - Level 5
+
+prompts:
+  - "Write 3 test cases for: {{feature}}"
+
+providers:
+  - echo
+
+tests:
+  - vars:
+      feature: "Login page with email and password"
+    assert:
+      - type: contains
+        value: "Login page"
+      - type: javascript
+        value: "output.length > 10"
+
+  - vars:
+      feature: "Search bar that filters results"
+    assert:
+      - type: contains
+        value: "Search bar"
+
+  - vars:
+      feature: "File upload with max size 10MB"
+    assert:
+      - type: contains
+        value: "File upload"
