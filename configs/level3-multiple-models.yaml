@@ -1,0 +1,33 @@
+description: "Level 3 - Multiple Models Comparison Gemma4 vs Llama3.2"
+
+prompts:
+  - "You are a QA automation engineer. Write 3 detailed test cases for: {{feature}}"
+
+providers:
+  - ollama:chat:gemma4          # full model 9.6GB - Google
+  - ollama:chat:llama3.2        # lightweight 2GB - Meta
+
+tests:
+  - vars:
+      feature: "Login page with email and password"
+    assert:
+      - type: contains
+        value: "password"
+      - type: javascript
+        value: "output.length > 100"
+
+  - vars:
+      feature: "Search bar that filters results"
+    assert:
+      - type: contains
+        value: "search"
+      - type: javascript
+        value: "output.length > 100"
+
+  - vars:
+      feature: "File upload with max size 10MB"
+    assert:
+      - type: contains
+        value: "10"
+      - type: javascript
+        value: "output.length > 100"

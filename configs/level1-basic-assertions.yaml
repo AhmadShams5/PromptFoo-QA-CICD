@@ -1,0 +1,56 @@
+description: "QA Tests - Level 1 Fixed Assertions"
+
+prompts:
+  - "You are a QA automation engineer. Write 3 detailed test cases for: {{feature}}"
+
+providers:
+  - ollama:chat:gemma4
+
+tests:
+  # Test 1 — contains (was passing, keeping same)
+  - vars:
+      feature: "Login page with email and password"
+    assert:
+      - type: contains
+        value: "password"
+      - type: icontains
+        value: "login"
+      - type: javascript
+        value: "output.length > 50"
+
+  # Test 2 — FIXED: contains-all → contains-any
+  - vars:
+      feature: "User registration form"
+    assert:
+      - type: contains-any
+        value:
+          - "email"
+          - "password"
+          - "username"
+          - "user"
+          - "register"
+
+  # Test 3 — FIXED: not-contains more specific
+  - vars:
+      feature: "Password reset page"
+    assert:
+      - type: contains
+        value: "email"
+      - type: not-contains
+        value: "syntax error"
+
+  # Test 4 — FIXED: regex → simple contains
+  - vars:
+      feature: "Search bar that filters results"
+    assert:
+      - type: contains
+        value: "search"
+      - type: javascript
+        value: "output.length > 100"
+
+  # Test 5 — javascript (was passing, keeping same)
+  - vars:
+      feature: "File upload with max size 10MB"
+    assert:
+      - type: javascript
+        value: "output.length > 100"

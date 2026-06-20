@@ -1,0 +1,33 @@
+description: "Level 2 - Multiple Prompts"
+
+prompts:
+  - id: formal
+    raw: "You are a senior QA automation engineer. 
+    Write 3 detailed professional test cases for: {{feature}}"
+
+  - id: simple
+    raw: "Write 3 simple test cases for: {{feature}}"
+
+  - id: detailed
+    raw: "You are a QA engineer. For the feature '{{feature}}', 
+    write 3 test cases including: test name, steps, and expected result"
+
+providers:
+  - ollama:chat:gemma4
+
+tests:
+  - vars:
+      feature: "Login page with email and password"
+    assert:
+      - type: contains
+        value: "password"
+      - type: javascript
+        value: "output.length > 100"
+
+  - vars:
+      feature: "Search bar that filters results"
+    assert:
+      - type: contains
+        value: "search"
+      - type: javascript
+        value: "output.length > 100"
